@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { insertPonySchema, ponies } from "./schema";
+import { insertPonySchema, ponySchema } from "./schema";
 
 export const api = {
   ponies: {
@@ -7,14 +7,14 @@ export const api = {
       method: "GET" as const,
       path: "/api/ponies",
       responses: {
-        200: z.array(z.custom<typeof ponies.$inferSelect>()),
+        200: z.array(ponySchema),
       },
     },
     get: {
       method: "GET" as const,
       path: "/api/ponies/:id",
       responses: {
-        200: z.custom<typeof ponies.$inferSelect>(),
+        200: ponySchema,
         404: z.object({ message: z.string() }),
       },
     },
@@ -23,7 +23,7 @@ export const api = {
       path: "/api/ponies/:id",
       input: insertPonySchema.partial(),
       responses: {
-        200: z.custom<typeof ponies.$inferSelect>(),
+        200: ponySchema,
         404: z.object({ message: z.string() }),
       },
     },
@@ -32,7 +32,7 @@ export const api = {
       path: "/api/ponies",
       input: insertPonySchema,
       responses: {
-        201: z.custom<typeof ponies.$inferSelect>(),
+        201: ponySchema,
       },
     },
   },

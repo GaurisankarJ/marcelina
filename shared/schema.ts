@@ -1,25 +1,23 @@
-import { pgTable, text, serial, integer } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const ponies = pgTable("ponies", {
-  id: serial("id").primaryKey(),
-  name: text("name").notNull(),
-  x: integer("x").notNull().default(0),
-  y: integer("y").notNull().default(0),
-  color: text("color").notNull().default("purple"),
-  gender: text("gender").notNull().default("female"),
-  accessory: text("accessory").notNull().default("none"),
+export const ponySchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  x: z.number().default(0),
+  y: z.number().default(0),
+  color: z.string().default("purple"),
+  gender: z.string().default("female"),
+  accessory: z.string().default("none"),
 });
 
-export const insertPonySchema = createInsertSchema(ponies).pick({
-  name: true,
-  x: true,
-  y: true,
-  color: true,
-  gender: true,
-  accessory: true,
+export const insertPonySchema = z.object({
+  name: z.string(),
+  x: z.number().default(0),
+  y: z.number().default(0),
+  color: z.string().default("purple"),
+  gender: z.string().default("female"),
+  accessory: z.string().default("none"),
 });
 
 export type InsertPony = z.infer<typeof insertPonySchema>;
-export type Pony = typeof ponies.$inferSelect;
+export type Pony = z.infer<typeof ponySchema>;

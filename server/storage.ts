@@ -1,6 +1,4 @@
-import { db } from "./db";
-import { ponies, type Pony, type InsertPony } from "@shared/schema";
-import { eq } from "drizzle-orm";
+import { type Pony, type InsertPony } from "@shared/schema";
 
 export interface IStorage {
   getPonies(): Promise<Pony[]>;
@@ -9,29 +7,49 @@ export interface IStorage {
   updatePony(id: number, updates: Partial<InsertPony>): Promise<Pony | undefined>;
 }
 
-export class DatabaseStorage implements IStorage {
+export class MemoryStorage implements IStorage {
+  private ponies: Map<number, Pony> = new Map();
+  private nextId = 1;
+
   async getPonies(): Promise<Pony[]> {
-    return await db.select().from(ponies);
+    return Array.from(this.ponies.values());
   }
 
   async getPony(id: number): Promise<Pony | undefined> {
-    const [pony] = await db.select().from(ponies).where(eq(ponies.id, id));
-    return pony;
+    return this.ponies.get(id);
   }
 
   async createPony(pony: InsertPony): Promise<Pony> {
-    const [newPony] = await db.insert(ponies).values(pony).returning();
+    const newPony: Pony = {
+      id: this.nextId++,
+      name: pony.name,
+      x: pony.x ?? 0,
+      y: pony.y ?? 0,
+      color: pony.color ?? "purple",
+      gender: pony.gender ?? "female",
+      accessory: pony.accessory ?? "none",
+    };
+    this.ponies.set(newPony.id, newPony);
     return newPony;
   }
 
   async updatePony(id: number, updates: Partial<InsertPony>): Promise<Pony | undefined> {
-    const [updatedPony] = await db
-      .update(ponies)
-      .set(updates)
-      .where(eq(ponies.id, id))
-      .returning();
+    const existing = this.ponies.get(id);
+    if (!existing) {
+      return undefined;
+    }
+    const updatedPony: Pony = {
+      ...existing,
+      ...(updates.name && { name: updates.name }),
+      ...(updates.x !== undefined && { x: updates.x }),
+      ...(updates.y !== undefined && { y: updates.y }),
+      ...(updates.color && { color: updates.color }),
+      ...(updates.gender && { gender: updates.gender }),
+      ...(updates.accessory && { accessory: updates.accessory }),
+    };
+    this.ponies.set(id, updatedPony);
     return updatedPony;
   }
 }
 
-export const storage = new DatabaseStorage();
+export const storage = new MemoryStorage();
