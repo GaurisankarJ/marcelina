@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Playful Palette based on "Unicorn Candy" */
+  --font-display: 'Chewy', cursive;
+  --font-body: 'Fredoka', sans-serif;
+
+  --background: 280 100% 97%; /* Soft Lavender */
+  --foreground: 260 50% 20%;  /* Deep Grape */
+
+  --primary: 320 90% 65%;     /* Bubblegum Pink */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 190 80% 60%;   /* Sky Blue */
+  --secondary-foreground: 190 90% 20%;
+
+  --muted: 280 30% 90%;
+  --muted-foreground: 260 20% 50%;
+
+  --accent: 45 100% 60%;      /* Sunshine Yellow */
+  --accent-foreground: 45 90% 20%;
+
+  --destructive: 0 80% 60%;
+  --border: 280 40% 85%;
+  --input: 280 40% 90%;
+  --ring: 320 90% 65%;
+  
+  --radius: 1.5rem; /* Extra rounded for playful feel */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(255, 180, 220, 0.4) 0%, transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(130, 220, 255, 0.4) 0%, transparent 20%);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-wide text-foreground drop-shadow-sm;
+  }
+
+  /* Cute custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary/10;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary/50 rounded-full border-4 border-white;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary/70;
+  }
+}
+
+@layer utilities {
+  .text-shadow-pop {
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+  }
+  .box-shadow-pop {
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.1);
+  }
+  .box-shadow-pop-hover {
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,0.1);
+    transform: translate(-2px, -2px);
+  }
+  .box-shadow-pop-active {
+    box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.1);
+    transform: translate(2px, 2px);
+  }
+}

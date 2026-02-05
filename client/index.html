@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Marcelina's Adventure</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <h1>Marcelina's Adventure</h1>
+    </header>
+    
+    <div id="game-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="loading-content">
+                <h2 class="loading-title">Marcelina's Pony</h2>
+                <img id="loading-pony" src="assets/intro/loading_pony.png" alt="Loading...">
+                <p class="loading-text">Wrapping your gift...</p>
+            </div>
+        </div>
+        
+        <!-- Gift Screen -->
+        <div id="gift-screen" class="screen hidden">
+            <div class="gift-content">
+                <div class="gift-glow">
+                    <img id="gift-box" src="assets/intro/gift_0.png" alt="Birthday Gift">
+                </div>
+                <p class="instruction">Tap the gift to open it</p>
+            </div>
+        </div>
+
+        <!-- Game Screen (Initially Hidden) -->
+        <div id="game-screen" class="screen hidden">
+            <canvas id="gameCanvas"></canvas>
+            
+            <!-- CSS Badges (true transparency) -->
+            <div id="css-badges-container">
+                <!-- Badges will be created dynamically by JS -->
+            </div>
+            
+            <!-- CSS Pony (true transparency + animated) -->
+            <div id="css-pony" class="css-pony">
+                <div class="pony-body">
+                    <div class="pony-head">
+                        <div class="pony-ear left"></div>
+                        <div class="pony-ear right"></div>
+                        <div class="pony-mane"></div>
+                        <div class="pony-face">
+                            <div class="pony-eye"></div>
+                            <div class="pony-blush"></div>
+                        </div>
+                    </div>
+                    <div class="pony-neck"></div>
+                    <div class="pony-torso"></div>
+                    <div class="pony-tail"></div>
+                    <div class="pony-leg front-left"></div>
+                    <div class="pony-leg front-right"></div>
+                    <div class="pony-leg back-left"></div>
+                    <div class="pony-leg back-right"></div>
+                </div>
+            </div>
+            
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-item">
+                    <div class="hud-heart"></div>
+                    <span id="score-display">Hearts: 0 / 24</span>
+                </div>
+                <div class="hud-controls">
+                    <button id="muteBtn" class="hud-btn-circle" type="button" aria-label="Toggle sound">Sound</button>
+                    <button id="resetBtn" class="hud-btn" type="button">Reset</button>
+                </div>
+            </div>
+
+            <!-- Joystick -->
+            <div id="joystick-container"></div>
+        </div>
+
+        <!-- Message Modal (populated dynamically) -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h2 id="modal-title"></h2>
+                <p id="modal-message"></p>
+                <button id="modalCloseBtn" type="button">Continue</button>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="main-footer">Sankar with love</footer>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
